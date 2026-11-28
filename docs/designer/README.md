@@ -23,4 +23,4 @@ Record design decisions in this compartment, not as ADRs: once the design docs a
 
 ## Index
 
-_No docs yet. List each doc here when it is added, with one line on when to read it._
+- [daily-cycle.md](daily-cycle.md): what resets each day for **Applicants**, **Workers**, **Inspections** and **Gig** assignments. Read before designing anything that spans days.
