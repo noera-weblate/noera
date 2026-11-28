@@ -68,6 +68,7 @@ Translations are monolingual gettext PO files with Korean as the source ([ADR-00
 - **Agent-drafted English entries are marked `#, fuzzy`** until the writer approves them in Weblate (ADR-0004). **English the user states directly is committed non-fuzzy**: no agent drafted it.
 - **Translator notes are `#.` comments, and never contain the word "fuzzy"**: Godot skips the entry after any comment that contains it.
 - **Every PO file is registered by hand** in the project's translation list (`internationalization/locale/translations` in `project.godot`). An unregistered file is silently ignored.
+- **Each folder's first `ko.po` also gets a Weblate component**: see [weblate.md](weblate.md).
 
 ## Pixel rendering
 
