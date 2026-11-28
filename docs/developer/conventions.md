@@ -51,6 +51,13 @@ How the codebase is laid out and checked. Why we use Godot and C# is recorded in
 ## Content
 
 - **Applicants**, documents, **Inspection** rules and **Gigs** are **Godot custom resources**: `.tres` files based on C# classes marked `[GlobalClass]` with `[Export]` properties. They are text, checked by the engine when loaded, and editable in the inspector.
+- **Resource classes live on the Godot side**, in `features/<feature>/content/` (e.g. `ApplicantData : Resource`). They inherit from Godot's `Resource`, so they can't go in `Game3.Core`. Each class is `public partial`, marked `[GlobalClass]`, and its file name matches the class name exactly.
+- **They are converted to plain Core types once, when content loads.**
+  - Each resource class has a `ToCore()` method that returns its `Game3.Core` counterpart (e.g. `ApplicantData.ToCore()` → `Applicant`, a record).
+  - A small loader in the feature calls it, for example when a shift starts.
+  - From then on, scenes and UI work only with Core objects. Rules return plain Core results (e.g. a `Verdict`) for the UI to display.
+  - Data flows into Core only through `ToCore()`. Core never sees a Godot type.
+- **Adding a field means adding it in both places**: the resource class and the Core type, then wiring it in `ToCore()`.
 - **No player-facing text inside content or code.** Resources and scenes hold translation keys; the text lives in Godot translation files (CSV or PO) under `content/`.
 - **Documents are built at runtime** from data plus templates, never drawn into images, so they can be translated.
 
@@ -63,9 +70,10 @@ How the codebase is laid out and checked. Why we use Godot and C# is recorded in
 
 Run both after every change:
 
-- **`dotnet test`** for `Game3.Core.Tests` (xUnit). This covers the bulk of the logic. It is fast and does not need Godot.
+- **`dotnet test`** for `Game3.Core.Tests` (xUnit). This covers the bulk of the logic. It is fast and does not need Godot. Tests build Core types directly in code and never load `.tres` files. The test project references only `Game3.Core`.
 - **GdUnit4Net** for the Godot side, kept deliberately small:
   - a **startup check**: the project boots and every feature's main scene loads with no errors;
+  - a **content check**: load every `.tres` under `content/`, call `ToCore()` on each, and fail on missing, mistyped or dangling data, such as a rule naming a document field that no document has;
   - a few **key flows with simulated input** per feature, for example dragging and stamping a document, or assigning a **Worker** to a **Gig**.
 
 To confirm when the project is created: GdUnit4 v6 needs Godot 4.5 or newer (4.7.2 is fine), and its C# package lists support for .NET 8 and 9, so match it to the .NET version that Godot 4.7's C# projects target.
@@ -88,7 +96,6 @@ Every plugin is pinned to an exact version, committed under `addons/` (or pinned
 
 ## Still open
 
-- **Where content resource classes live**: they derive from Godot's `Resource`, so they can't be in `Game3.Core`. Still to decide: whether they live Godot-side and are mapped to plain Core types when loaded, or something else.
 - **Scene (dialogue) format**: decided together with the writer. Adopting Dialogue Manager or another runtime plugin would need an ADR.
 - **Exact .NET target version**: decided when the Godot project is created.
 - **How the C# projects connect**: by default, Godot's game `.csproj` at the root compiles every `*.cs` file below it, and `.gdignore` doesn't change that. When the project is created, exclude `src/**` from the game project and reference `Game3.Core` with a project reference instead. Also decide whether the GdUnit4Net tests in `tests/` build into the game project or a separate test project.
