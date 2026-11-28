@@ -1,0 +1,14 @@
+<Project>
+  <!-- Shared by every C# project. The Godot editor ignores this file, so each
+       Godot .csproj also repeats TargetFramework as a literal (see Noera.csproj). -->
+  <PropertyGroup>
+    <!-- net10.0, not Godot's net8.0 default: net8.0 went out of support in November 2026.
+         Godot treats the value as a minimum and leaves higher targets alone. -->
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- If Godot's generated code ever raises a warning, suppress that warning ID alone
+         (NoWarn in the affected .csproj), with a comment saying why. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>

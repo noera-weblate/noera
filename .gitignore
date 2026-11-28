@@ -1,0 +1,16 @@
+# Godot
+.godot/
+build/
+
+# .NET
+bin/
+obj/
+*.csproj.old
+*.user
+
+# IDEs
+.vs/
+.idea/
+
+# GdUnit4Net writes its test runner here on each run
+tests/Noera.Tests/gdunit4_testadapter_v5/

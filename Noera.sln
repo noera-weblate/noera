@@ -1,0 +1,44 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+# Keep this .sln format; do not convert to .slnx. Godot errors when two solution files contain the game project.
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Noera", "Noera.csproj", "{40252C89-5DF7-48CC-8BBB-7E399171AE19}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Noera.Core", "src\Noera.Core\Noera.Core.csproj", "{8313DD76-3D55-400A-8174-F59693F1BE78}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Noera.Core.Tests", "src\Noera.Core.Tests\Noera.Core.Tests.csproj", "{A0639355-D809-4034-A700-09E7BA4E458A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Noera.Tests", "tests\Noera.Tests\Noera.Tests.csproj", "{CB88B991-F872-43BA-AB2D-B0F0F38AFADE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		ExportDebug|Any CPU = ExportDebug|Any CPU
+		ExportRelease|Any CPU = ExportRelease|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{40252C89-5DF7-48CC-8BBB-7E399171AE19}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{40252C89-5DF7-48CC-8BBB-7E399171AE19}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{40252C89-5DF7-48CC-8BBB-7E399171AE19}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
+		{40252C89-5DF7-48CC-8BBB-7E399171AE19}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
+		{40252C89-5DF7-48CC-8BBB-7E399171AE19}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
+		{40252C89-5DF7-48CC-8BBB-7E399171AE19}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
+		{8313DD76-3D55-400A-8174-F59693F1BE78}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8313DD76-3D55-400A-8174-F59693F1BE78}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8313DD76-3D55-400A-8174-F59693F1BE78}.ExportDebug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8313DD76-3D55-400A-8174-F59693F1BE78}.ExportDebug|Any CPU.Build.0 = Debug|Any CPU
+		{8313DD76-3D55-400A-8174-F59693F1BE78}.ExportRelease|Any CPU.ActiveCfg = Release|Any CPU
+		{8313DD76-3D55-400A-8174-F59693F1BE78}.ExportRelease|Any CPU.Build.0 = Release|Any CPU
+		{A0639355-D809-4034-A700-09E7BA4E458A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A0639355-D809-4034-A700-09E7BA4E458A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A0639355-D809-4034-A700-09E7BA4E458A}.ExportDebug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A0639355-D809-4034-A700-09E7BA4E458A}.ExportDebug|Any CPU.Build.0 = Debug|Any CPU
+		{A0639355-D809-4034-A700-09E7BA4E458A}.ExportRelease|Any CPU.ActiveCfg = Release|Any CPU
+		{A0639355-D809-4034-A700-09E7BA4E458A}.ExportRelease|Any CPU.Build.0 = Release|Any CPU
+		{CB88B991-F872-43BA-AB2D-B0F0F38AFADE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CB88B991-F872-43BA-AB2D-B0F0F38AFADE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CB88B991-F872-43BA-AB2D-B0F0F38AFADE}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
+		{CB88B991-F872-43BA-AB2D-B0F0F38AFADE}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
+		{CB88B991-F872-43BA-AB2D-B0F0F38AFADE}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
+		{CB88B991-F872-43BA-AB2D-B0F0F38AFADE}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
+	EndGlobalSection
+EndGlobal

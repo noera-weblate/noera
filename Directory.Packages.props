@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Held at xUnit v3 3.x. xunit.v3 4.x runs only on Microsoft.Testing.Platform v2, and
+         `dotnet test` on SDK 10 refuses MTP projects in VSTest mode ("Testing with VSTest
+         target is no longer supported"). Switching the repo to MTP mode would drop the
+         GdUnit4Net VSTest adapter, so one root `dotnet test` could no longer run both suites.
+         Revisit when gdUnit4.test.adapter supports MTP. -->
+    <PackageVersion Include="xunit.v3" Version="3.1.0" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <!-- gdUnit4.api 5.1.0-rc7 is a prerelease, but it is the first version that can test
+         a separate Godot project (tests/Noera.Tests mounts Noera.csproj). Guide:
+         https://github.com/godot-gdunit-labs/gdUnit4Net/blob/master/Api/doc/multi-project.md
+         Move to the stable release once it ships. -->
+    <PackageVersion Include="gdUnit4.api" Version="5.1.0-rc7" />
+    <PackageVersion Include="gdUnit4.test.adapter" Version="3.2.0" />
+  </ItemGroup>
+</Project>
