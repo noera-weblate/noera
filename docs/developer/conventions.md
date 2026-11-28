@@ -59,8 +59,8 @@ Never use the editor's **"Create C# solution"** action. Per Godot's source, it o
 
 Translations are monolingual gettext PO files with Korean as the source ([ADR-0004](../adr/0004-monolingual-po-with-korean-source.md)).
 
-- **File location**: each feature's `content/` folder holds its `ko.po`, `en.po` and so on. Text that belongs to no feature goes in `shared/content/` the same way.
-- **Keys** are lowercase ASCII words separated by dots, starting with the folder name: the feature name, or `shared` (e.g. `inspection.stamp.approve`). Named story things use the romanized spelling the writer records (e.g. `story.harin.greeting`).
+- **File location**: each feature's `content/` folder holds its `ko.po`, `en.po` and so on. Text that belongs to no feature goes under `shared/` in the same way.
+- **Keys** are lowercase ASCII, separated by dots, starting with the folder name: the feature name, or `shared` (e.g. `inspection.stamp.approve`). Each named thing in the story uses the romanized spelling the writer records (e.g. `story.harin.greeting`).
 - **Korean is edited only in the repo**, never in Weblate.
 - **Translator notes are `#.` comments, and never contain the word "fuzzy"**: Godot skips the entry after any comment that contains it.
 - **Every PO file is registered by hand** in the project's translation list (`internationalization/locale/translations` in `project.godot`). An unregistered file is silently ignored.

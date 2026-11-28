@@ -19,4 +19,4 @@ Korean is the game's source language ([ADR-0003](0003-korean-is-the-source-langu
 
 ## Unconfirmed assumption
 
-We assume that when a Korean source line changes, Weblate marks its English translation as needing editing. This is what keeps English from silently going stale without the fuzzy problem above. The Weblate setup ticket tests it; if it turns out to be false, this decision is reopened.
+We assume that when a Korean source line changes, Weblate marks its English translation as needing editing. This is what keeps English from silently going stale without the fuzzy problem above. The Weblate setup ticket (#13) tests it; if it turns out to be false, this decision is reopened.
