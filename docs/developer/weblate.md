@@ -23,11 +23,16 @@ Each folder with text is one component in the `noera` project, named and slugged
 - **Create it with [weblate_component.py](../../scripts/weblate_component.py)** through Weblate's shell. In WSL, from the compose folder, with the script read from the repo checkout:
 
   ```sh
-  docker compose exec -T -e WEBLATE_FOLDER=<folder> weblate weblate shell < <checkout>/scripts/weblate_component.py
+  docker compose exec -T -e WEBLATE_ACTION=create -e WEBLATE_FOLDER=<folder> weblate weblate shell < <checkout>/scripts/weblate_component.py
   ```
 
   The script holds the component settings. The `shared` component owns the repository. Every other component links to it through `weblate://noera/shared`, so all components share one checkout.
-- **Check it after creating it**: Weblate shows Korean read-only and English as the only translation, and the folder's English entries that aren't fuzzy are Translated.
+- **Check it after creating it**, once Weblate has loaded it, by running the same command with `WEBLATE_ACTION=check` and no folder. It reads back every component against those settings, including that Korean is read-only and that English entries that aren't fuzzy are Translated. Its last line is `CHECK PASSED` or `CHECK FAILED`; the shell's exit code doesn't reflect it. Put the output in the PR.
+
+## Scripting Weblate
+
+- **Weblate's behaviour and setting names are read in the installed source**, at `/app/venv/lib/python3.*/site-packages/weblate` in the `weblate` container, never recalled from memory or the online docs. Before work on an issue that names a Weblate setting or add-on, check that it exists there; settings move between versions.
+- **Pipe scripts in over stdin**: Python into `docker compose exec -T weblate weblate shell`, shell commands into `docker compose exec -T weblate bash`. Nested `bash -c` quoting through `wsl` and `docker` breaks.
 
 ## Backups
 
