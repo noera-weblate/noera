@@ -15,7 +15,7 @@ Weblate pulls `main` over public HTTPS and sends changes back as pull requests f
 
 Weblate never pulls on a schedule, and it can't receive GitHub webhooks. Press **Update** on the `noera` project before reviewing, so the review runs against the latest `main`.
 
-**Review from a personal account, not `admin`.** Weblate commits under the account that made the change, so give that account the reviewer's git name and email. Also set its commit email to that address and its commit name to public: by default Weblate commits under a private placeholder address. `admin` is only for setup.
+**Review from a personal account, not `admin`.** Weblate commits under the account that made the change, so give that account the reviewer's git name and email. Also set its commit email to that address and its commit name to public: by default Weblate commits under a private placeholder address. Add the account to the `noera` project's **VCS** team (role "Manage repository"), or it can't press Update or Commit. `admin` is only for setup.
 
 ## After working: Commit
 
