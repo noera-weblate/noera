@@ -4,13 +4,13 @@ Every session works as one session role: `developer`, `designer`, or `writer`. B
 
 ## Git
 
-Before any git work, run `git fetch --prune`. The user merges PRs and deletes their branches on GitHub, so the local copy goes stale between sessions.
+Before any git work, run `git fetch --prune`. The user merges PRs and deletes their branches on GitHub, so the local copy goes stale between sessions. When the current branch's upstream is gone after the fetch, start new work on a fresh branch from `origin/main`.
 
 ## Agent skills
 
 ### Issue tracker
 
-Issues live in GitHub Issues on `sylvia-moonfish/noera` (via the `gh` CLI). See `docs/agents/issue-tracker.md`.
+Issues live in GitHub Issues on `sylvia-moonfish/noera`. Read, create or edit one with the commands in `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
