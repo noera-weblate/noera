@@ -9,8 +9,8 @@ own. In WSL, from the Weblate compose folder:
       weblate weblate shell < <checkout>/scripts/weblate_component.py
 
 create: makes the component for <folder> (`shared` or a feature name), named
-and slugged after it. The `shared` component owns the repository (read over
-public HTTPS) and must exist first; every other component links to it.
+and slugged after it. The `shared` component owns the repository and must
+exist first; every other component links to it.
 
 check: reads back every component in the project and prints one line per
 problem, then "CHECK PASSED" or "CHECK FAILED". The shell's exit code doesn't
@@ -24,6 +24,7 @@ from translate.storage.pypo import pofile
 from weblate.lang.models import Language
 from weblate.trans.models import Component, Project
 from weblate.utils.state import STATE_TRANSLATED
+from weblate.vcs.params import CreateMergeRequest
 
 PROJECT = "noera"
 REPO = "https://github.com/sylvia-moonfish/noera.git"
@@ -33,13 +34,22 @@ LANGUAGES = {"ko", "en"}
 
 def settings(folder: str) -> dict:
     """The component settings for one text folder; create and check share them."""
-    owner = folder == REPO_OWNER_COMPONENT
-    path = "shared" if owner else f"features/{folder}"
+    if folder == REPO_OWNER_COMPONENT:
+        path = "shared"
+        # Pushes to the noera-weblate fork and opens a PR against main
+        # (create_merge_request, on by default; see problems()). Linked
+        # components use these through the owner.
+        repository = {"vcs": "github", "repo": REPO, "push_on_commit": True}
+    else:
+        path = f"features/{folder}"
+        repository = {
+            "vcs": "git",
+            "repo": f"weblate://{PROJECT}/{REPO_OWNER_COMPONENT}",
+        }
     return {
         "name": folder,
         "slug": folder,
-        "vcs": "git",
-        "repo": REPO if owner else f"weblate://{PROJECT}/{REPO_OWNER_COMPONENT}",
+        **repository,
         "push": "",
         "branch": "main",
         "filemask": f"{path}/content/*.po",
@@ -76,6 +86,10 @@ def problems(component: Component) -> list[str]:
         have = getattr(component, field)
         if have != want:
             found.append(f"{field} is {have!r}, expected {want!r}")
+    if component.slug == REPO_OWNER_COMPONENT and not CreateMergeRequest.get_value(
+        component.vcs_params
+    ):
+        found.append("pushes straight to main instead of opening a pull request")
     if component.source_language.code != "ko":
         found.append(f"source language is {component.source_language.code}")
 
