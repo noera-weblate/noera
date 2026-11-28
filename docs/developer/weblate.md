@@ -2,7 +2,7 @@
 
 Weblate is where the writer reviews English game text. It runs on the user's PC: Docker in the WSL distro `Ubuntu-24.04`, from the compose folder `~/weblate-docker`, at `http://localhost:8080`. Why it's set up this way is in #16. How translation files work is in [conventions.md](conventions.md#translation) and [ADR-0004](../adr/0004-monolingual-po-with-korean-source.md).
 
-Weblate pulls `main` over public HTTPS and sends changes back as pull requests from the `noera-weblate` bot account's fork. It has no write access to `noera`. The bot's token lives only in the compose override.
+Weblate pulls `main` over public HTTPS and sends changes back as pull requests from the `noera-weblate` bot account's fork. It has no write access to `noera`. The bot's token lives only in the compose override. Weblate uses the token for GitHub's API (the fork and the PR) but pushes to the fork over SSH, so the bot account also holds Weblate's public SSH key (`/app/data/ssh/id_ed25519.pub` in the container). A push that fails with "Permission denied (publickey)" means that key is missing from the bot account.
 
 ## Starting and stopping
 
@@ -19,7 +19,9 @@ Weblate never pulls on a schedule, and it can't receive GitHub webhooks. Press *
 
 ## After working: Commit
 
-Press **Commit** on the `noera` project at the end of each review session. "Push on commit" is on, so the approvals become a pull request against `main` straight away, instead of waiting for Weblate's 24-hour commit age.
+Press **Commit** on the `noera` project at the end of each review session. "Push on commit" is on, so the approvals become a pull request against `main` straight away, instead of waiting for Weblate's 24-hour commit age. While that PR is open, later commits go to the same branch and PR.
+
+**CI on a Weblate PR may wait for approval.** GitHub holds workflows from a first-time contributor's fork until the repo owner presses **Approve and run workflows** on the PR. Approve only after reading the diff.
 
 **Merge a Weblate PR only with a merge commit.** Weblate no longer recognises squashed or rebased commits as its own. The repo settings allow only merge commits.
 
