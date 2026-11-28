@@ -16,7 +16,9 @@ Then read that role's brief, plus the shared layer as [domain.md](domain.md) des
 
 ## The shared layer
 
-`GLOSSARY.md` and `docs/adr/` belong to every role. Any role adds a term or an ADR the moment it is resolved. ADRs of every kind (technical, design, narrative) share the one numbered sequence.
+`GLOSSARY.md` and `docs/adr/` belong to every role. Any role adds a term or an ADR the moment it is resolved.
+
+`GLOSSARY.md` holds **definitions**: what a term means and how it relates to other terms. Rules about how a thing behaves (in play, in the story, in the code) go in the owning role's compartment, and the glossary entry may point there. ADRs of every kind share the one numbered sequence.
 
 ## Reading and writing
 
