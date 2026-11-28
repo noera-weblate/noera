@@ -1,6 +1,6 @@
-# Game3
+# Noera
 
-A 2D game that combines a document-inspection puzzle, town management and visual-novel story. Every role (developer, designer, writer) uses these terms.
+Noera is the project's codename; the public title is not chosen yet. It is a 2D game that combines a document-inspection puzzle, town management and visual-novel story. Every role (developer, designer, writer) uses these terms.
 
 ## Language
 

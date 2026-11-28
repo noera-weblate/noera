@@ -6,7 +6,7 @@ Every session works as one session role: `developer`, `designer`, or `writer`. B
 
 ### Issue tracker
 
-Issues live in GitHub Issues on `sylvia-moonfish/game3` (via the `gh` CLI). See `docs/agents/issue-tracker.md`.
+Issues live in GitHub Issues on `sylvia-moonfish/noera` (via the `gh` CLI). See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
