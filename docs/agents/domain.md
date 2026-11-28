@@ -2,6 +2,8 @@
 
 How the engineering skills should consume this repo's domain documentation when exploring the codebase.
 
+This repo is **single-context**: one `GLOSSARY.md` and one `docs/adr/`, shared by every role. The role compartments under `docs/` (see [roles.md](roles.md)) are loading boundaries, not contexts, so there is no `GLOSSARY-MAP.md` (ADR-0001).
+
 ## Before exploring, read these
 
 - **`GLOSSARY.md`** at the repo root, or

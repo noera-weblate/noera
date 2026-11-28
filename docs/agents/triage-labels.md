@@ -13,3 +13,13 @@ The skills speak in terms of five canonical triage roles. This file maps those r
 When a skill mentions a role (e.g. "apply the AFK-ready triage label"), use the corresponding label string from this table.
 
 Edit the "Label in our tracker" column to match whatever vocabulary you actually use.
+
+## Session-role labels
+
+Separate from the triage labels above: every issue also carries the label of the session role (developer, designer, writer; see [roles.md](roles.md)) that owns the work. A session lists its queue with `gh issue list --label role:<role>`.
+
+| Label            | Owner       |
+| ---------------- | ----------- |
+| `role:developer` | developer   |
+| `role:designer`  | designer    |
+| `role:writer`    | writer      |
