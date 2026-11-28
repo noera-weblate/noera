@@ -4,7 +4,7 @@ The game is a 2D pixel-art desktop game (mouse and keyboard, Windows/Mac/Linux) 
 
 ## Rules this decision brings
 
-- **Game rules live outside the scene tree.** They go in the pure C# library `Game3.Core`, which has no Godot dependency. Godot-side code turns those rules into scenes, input and display.
+- **Game rules live outside the scene tree.** They go in the pure C# library `Noera.Core`, which has no Godot dependency. Godot-side code turns those rules into scenes, input and display.
 - **Signals are connected in code**, never in the editor, so no behaviour hides in editor state.
 - **Scene files stay mostly structural**: layout, art and node setup. Logic belongs in code.
 - **Every change is checked without the editor**: `dotnet test` plus a startup check in which every feature's main scene loads without errors.
@@ -13,7 +13,7 @@ The game is a 2D pixel-art desktop game (mouse and keyboard, Windows/Mac/Linux) 
   - Platform SDK bindings, such as Steam, are allowed when needed.
   - Runtime gameplay or architecture plugins, which shape how code or content is written, each need their own ADR.
   - Every plugin is pinned to an exact version and committed, with a usage note in `docs/developer/`.
-  - NuGet libraries for `Game3.Core` follow the same test: chosen case by case, and not allowed to shape the game's architecture without an ADR.
+  - NuGet libraries for `Noera.Core` follow the same test: chosen case by case, and not allowed to shape the game's architecture without an ADR.
 - **Pixel text with CJK in mind.** The base resolution is 640×360, scaled up by whole numbers. Fonts are pixel fonts with CJK coverage, and all text, including documents and dialogue, sits on the same pixel layer as the art. Text is never baked into images: documents are built at runtime from data and translation keys. 640×360 rather than a smaller base resolution is so CJK characters stay readable at about 10–12 pixels tall.
 
 ## Considered Options
