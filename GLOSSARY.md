@@ -1,6 +1,6 @@
 # Noera
 
-Noera is the project's codename; the public title is not chosen yet. It is a 2D game that combines a document-inspection puzzle, town management and visual-novel story. Every role (developer, designer, writer) uses these terms. Each term's _Korean_ line gives the one Korean word that Korean drafts and game text use for it.
+Noera is the project's codename. The public title is 노에라 인력 사무소, in English _Noera: Labour Agency_. It is a 2D game that combines a document-inspection puzzle, town management and visual-novel story. Every role (developer, designer, writer) uses these terms. Each term's _Korean_ line gives the one Korean word that Korean drafts and game text use for it.
 
 ## Language
 
@@ -12,8 +12,25 @@ _Avoid_: Worker (before acceptance)
 _Korean_: 지원자
 
 **Worker**:
-An **Applicant** the player accepted, who now lives in the town. The change from **Applicant** to **Worker** happens once and is never reversed.
+An **Applicant** the player accepted as allowed to work in the area, who can now be assigned to a **Gig**. A **Worker** does not necessarily live in the town. The change from **Applicant** to **Worker** happens once and is never reversed.
 _Korean_: 일꾼
+
+**Branch Manager**:
+The player character: the person running the **Labour Agency**'s office in the area the **Settlement Mission** was sent to.
+_Avoid_: Office Chief, Agency Director, agent, overseer
+_Korean_: 사무소장
+
+### Organisations
+
+**Settlement Mission**:
+The group the home country sent to bring an unclaimed area formally under its rule.
+_Avoid_: Expedition, colony
+_Korean_: 개척단
+
+**Labour Agency**:
+A private business that joined the **Settlement Mission**, which inspects **Applicants** and assigns **Workers** to **Gigs**. The **Branch Manager** runs it in the area.
+_Avoid_: Labor Office, employment agency, job center
+_Korean_: 인력 사무소
 
 ### Play
 

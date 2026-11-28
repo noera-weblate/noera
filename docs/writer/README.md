@@ -21,4 +21,4 @@ Korean is the game's source language ([ADR-0003](../adr/0003-korean-is-the-sourc
 
 ## Index
 
-_No docs yet. List each doc here when it is added, with one line on when to read it._
+- [title-and-premise.md](title-and-premise.md): 게임 타이틀과 지금까지 정한 전제. 세계, 개척단, 인력 사무소, 플레이어의 처지를 다루기 전에 읽는다.
