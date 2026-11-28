@@ -11,4 +11,4 @@ Rules shared by all roles are in [docs/agents/roles.md](../agents/roles.md).
 
 ## Index
 
-_No docs yet. List each doc here when it is added, with one line on when to read it._
+- [conventions.md](conventions.md): read before writing or moving any code. Covers the Godot install, folder layout, rules versus engine code, content format, tests and plugins.
