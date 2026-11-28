@@ -15,7 +15,7 @@ Weblate pulls `main` over public HTTPS and sends changes back as pull requests f
 
 Weblate never pulls on a schedule, and it can't receive GitHub webhooks. Press **Update** on the `noera` project before reviewing, so the review runs against the latest `main`.
 
-**Review from a personal account, not `admin`.** Its name and email match the reviewer's git identity, because Weblate commits under the account that made the change. `admin` is only for setup.
+**Review from a personal account, not `admin`.** Weblate commits under the account that made the change, so give that account the reviewer's git name and email. Also set its commit email to that address and its commit name to public: by default Weblate commits under a private placeholder address. `admin` is only for setup.
 
 ## After working: Commit
 
@@ -23,7 +23,7 @@ Press **Commit** on the `noera` project at the end of each review session. "Push
 
 **CI on a Weblate PR may wait for approval.** GitHub holds workflows from a first-time contributor's fork until the repo owner presses **Approve and run workflows** on the PR. Approve only after reading the diff.
 
-**Merge a Weblate PR only with a merge commit.** Weblate no longer recognises squashed or rebased commits as its own. The repo settings allow only merge commits.
+**Merge a Weblate PR only with a merge commit.** After a squash or rebase, Weblate doesn't recognise the commits on `main` as its own. The repo settings allow only merge commits.
 
 ## Adding a component
 
