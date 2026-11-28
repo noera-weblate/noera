@@ -74,7 +74,7 @@ public class TranslationCheck
                         "(a comment containing \"fuzzy\" makes Godot skip it).");
                 }
 
-                if (!game.KoreanText(file.Folder, entry.Key, out _))
+                if (!game.TryGetKoreanText(file.Folder, entry.Key, out _))
                 {
                     problems.Add($"{file.Path}:{entry.Line} key '{entry.Key}' has no non-empty Korean entry in ko.po.");
                 }
@@ -87,7 +87,7 @@ public class TranslationCheck
             {
                 foreach (var entry in file.Entries.Where(entry => entry.IsFuzzy || entry.Text.Length == 0))
                 {
-                    if (game.KoreanText(file.Folder, entry.Key, out var korean)
+                    if (game.TryGetKoreanText(file.Folder, entry.Key, out var korean)
                         && domain.Translate(entry.Key, "en") != korean)
                     {
                         problems.Add(
@@ -108,21 +108,21 @@ public class TranslationCheck
         var game = GameTranslations.Load();
         var problems = new List<string>();
 
-        var folder = game.Name.Split('.')[0];
-        if (!IsValidKey(game.Name) || !game.KoreanText(folder, game.Name, out _))
+        var folder = game.ProjectName.Split('.')[0];
+        if (!IsValidKey(game.ProjectName) || !game.TryGetKoreanText(folder, game.ProjectName, out _))
         {
-            problems.Add($"The project name '{game.Name}' isn't a valid key with a non-empty Korean entry.");
+            problems.Add($"The project name '{game.ProjectName}' isn't a valid key with a non-empty Korean entry.");
         }
 
         using (var domain = new CheckDomain(game))
         {
-            var korean = domain.Translate(game.Name, "ko");
+            var korean = domain.Translate(game.ProjectName, "ko");
             if (korean != KoreanTitle)
             {
                 problems.Add($"Under 'ko' the project name reads '{korean}', not '{KoreanTitle}'.");
             }
 
-            var english = domain.Translate(game.Name, "en_US");
+            var english = domain.Translate(game.ProjectName, "en_US");
             if (english != EnglishTitle)
             {
                 problems.Add($"Under 'en_US' the project name reads '{english}', not '{EnglishTitle}'.");
@@ -145,9 +145,9 @@ public class TranslationCheck
         public CheckDomain(GameTranslations game)
         {
             domain = TranslationServer.GetOrAddDomain(Name);
-            foreach (var file in game.Files.Where(file => file.Loaded is not null && game.Registered.Contains(file.Path)))
+            foreach (var translation in game.RegisteredTranslations())
             {
-                domain.AddTranslation(file.Loaded);
+                domain.AddTranslation(translation);
             }
         }
 
@@ -176,7 +176,8 @@ public class TranslationCheck
 
         public string Root { get; }
 
-        public string Name { get; private set; } = string.Empty;
+        /// <summary>The project name: a translation key, which Godot translates for the window title.</summary>
+        public string ProjectName { get; private set; } = string.Empty;
 
         public string Fallback { get; private set; } = string.Empty;
 
@@ -195,7 +196,7 @@ public class TranslationCheck
             var game = new GameTranslations(System.IO.Path.GetFullPath(System.IO.Path.Combine(testRoot, "..", "..")));
 
             var settings = ReadSettings(System.IO.Path.Combine(game.Root, "project.godot"));
-            game.Name = (string)settings.GetValue("application", "config/name", string.Empty);
+            game.ProjectName = (string)settings.GetValue("application", "config/name", string.Empty);
             game.Fallback = (string)settings.GetValue("internationalization", "locale/fallback", string.Empty);
             game.Registered.UnionWith(
                 (string[])settings.GetValue("internationalization", "locale/translations", Array.Empty<string>()));
@@ -210,11 +211,15 @@ public class TranslationCheck
             return game;
         }
 
+        /// <summary>What the game loads at runtime: the registered files Godot could load.</summary>
+        public IEnumerable<Translation> RegisteredTranslations() =>
+            Files.Where(file => Registered.Contains(file.Path)).Select(file => file.Loaded).OfType<Translation>();
+
         public bool ExistsOnDisk(string resPath) =>
             resPath.StartsWith(ResPrefix, StringComparison.Ordinal) && File.Exists(ToDisk(resPath));
 
         /// <summary>The non-empty, non-fuzzy text of <paramref name="key"/> in the folder's <c>ko.po</c>.</summary>
-        public bool KoreanText(string folder, string key, out string text)
+        public bool TryGetKoreanText(string folder, string key, out string text)
         {
             var entry = Files
                 .Where(file => file.Folder == folder && file.Language == "ko")
