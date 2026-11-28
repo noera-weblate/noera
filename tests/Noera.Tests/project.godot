@@ -17,3 +17,7 @@ config/features=PackedStringArray("4.7", "C#")
 
 project/assembly_name="Noera.Tests"
 project/solution_directory="../../"
+
+[internationalization]
+
+locale/fallback="ko"

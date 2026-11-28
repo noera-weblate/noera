@@ -63,7 +63,8 @@ Translations are monolingual gettext PO files with Korean as the source ([ADR-00
 - **File location**: each feature's `content/` folder holds its `ko.po`, `en.po` and so on. Text that belongs to no feature goes under `shared/` in the same way.
 - **Keys** are lowercase ASCII, separated by dots, starting with the folder name: the feature name, or `shared` (e.g. `inspection.stamp.approve`). Each named thing in the story uses the romanized spelling the writer records (e.g. `story.harin.greeting`).
 - **Korean is edited only in the repo**, never in Weblate.
-- **Agent-drafted English entries are marked `#, fuzzy`** until the writer approves them in Weblate (ADR-0004).
+- **The game's name is the key `shared.title`**: Godot translates the project name for the window title. Never put a literal name back in the project name. The custom user directory pins the save folder to the codename (`%APPDATA%\Noera`), because Godot names that folder after the raw project name.
+- **Agent-drafted English entries are marked `#, fuzzy`** until the writer approves them in Weblate (ADR-0004). **English the user states directly is committed non-fuzzy**: no agent drafted it.
 - **Translator notes are `#.` comments, and never contain the word "fuzzy"**: Godot skips the entry after any comment that contains it.
 - **Every PO file is registered by hand** in the project's translation list (`internationalization/locale/translations` in `project.godot`). An unregistered file is silently ignored.
 
@@ -80,15 +81,16 @@ Run **`dotnet test`** at the repo root after every change. It builds every proje
 - **`Noera.Tests`** (GdUnit4Net) covers the Godot side and is kept deliberately small. Suites that need the engine are marked `[RequireGodotRuntime]`. It is a separate Godot project, so tests never reach the game export; GdUnit4Net mounts the game into its `res://`, so tests load game scenes by their usual paths.
   - The **startup check** loads the boot scene and every feature's main scene, and fails on any engine error.
   - A **content check** arrives with the first `.tres` file: load every `.tres` under `content/`, call `ToCore()` on each, and fail on missing, mistyped or dangling data, such as a rule naming a document field that no document has.
-  - A **translation check** arrives with the first PO file, as a suite next to the startup check. It fails when:
+  - The **translation check**, a suite next to the startup check, fails when:
     - a PO file isn't registered, or a registered path doesn't exist;
     - a key that is in a file, in a non-fuzzy entry, is missing from what Godot actually loads (Godot skips fuzzy entries);
     - a key isn't valid or doesn't start with the name of its folder;
     - a key has no non-empty Korean entry in `ko.po` (empty and fuzzy English entries are allowed);
     - a fuzzy or empty `en.po` entry doesn't return its Korean text through Godot's fallback;
-    - the fallback locale isn't `ko`.
+    - the fallback locale isn't `ko`;
+    - the project name isn't a valid key with a non-empty Korean entry, or doesn't translate to the Korean title under `ko` and the English title under `en_US`.
 
-    It reads the game's `project.godot` from disk: the test project runs under its own project settings, so the game's translation list and fallback locale aren't applied there.
+    It reads the game's `project.godot` from disk: the test project runs under its own project settings, so the game's translation list and name aren't applied there. Godot reads the fallback locale only at startup, so the test project's `project.godot` sets it to the game's value, and the check fails when the two differ.
   - A few **key flows with simulated input** per feature, for example dragging and stamping a document, or assigning a **Worker** to a **Gig**.
   - Limits of the mounted game: a test file at the same `res://` path as a game file hides it; restart-only project settings come from the test project's `project.godot`; the game's GDExtensions are not loaded.
 

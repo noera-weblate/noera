@@ -1,0 +1,10 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Game title, shown in the window title bar.
+msgid "shared.title"
+msgstr "노에라 인력 사무소"
