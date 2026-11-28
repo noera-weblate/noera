@@ -1,6 +1,6 @@
-# Roles
+# Session roles
 
-Every session works as one **role**. A role has a **compartment**: a folder under `docs/` that it owns, entered through its `README.md` brief.
+Every session works as one **session role**, shortened to "role" in this file. It is distinct from the triage skill's "role", which is a triage state (see [triage-labels.md](triage-labels.md)). A role has a **compartment**: a folder under `docs/` that it owns, entered through its `README.md` brief.
 
 | Role      | Compartment       | Owns                                                                   |
 | --------- | ----------------- | ---------------------------------------------------------------------- |

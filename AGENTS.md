@@ -1,6 +1,6 @@
-## Roles
+## Session roles
 
-Every session works as one role: `developer`, `designer`, or `writer`. Before starting any task, read `docs/agents/roles.md`, then your role's brief at `docs/<role>/README.md`.
+Every session works as one session role: `developer`, `designer`, or `writer`. Before starting any task, read `docs/agents/roles.md`, then your session role's brief at `docs/<role>/README.md`.
 
 ## Agent skills
 
