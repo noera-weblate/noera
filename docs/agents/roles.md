@@ -21,13 +21,17 @@ Then read that role's brief, plus the shared layer as [domain.md](domain.md) des
 ## Reading and writing
 
 - **Write** only in your own compartment and the shared layer.
+- **Record what the user stated.** A decision goes into a doc only in the form the user gave it. When you infer an answer from another answer (a chosen word implying a fact about the world, say), ask it as a question first, then record the reply.
 - **Read** your own compartment by default. Read another compartment when the task crosses into what that role owns.
 - **Test for ownership**: a fact belongs to the role that would have to change the doc if the fact were wrong. For a quest, the designer owns objectives, branching and rewards; the writer owns its fiction and words; the developer owns how it is built.
 - **Shipped in-game text** lives with the game's data files. The writer compartment holds drafts and reference material.
 
 ## Handoffs
 
-When another role's doc is missing something or is wrong, open an issue labelled for the owning role (see [triage-labels.md](triage-labels.md)) and carry on. If the gap blocks the current task, tell the user as well.
+Issues are each role's queue: a session finds its work with `gh issue list --label role:<role>`. Anything a later session has to pick up goes there, labelled for the role that owns it (see [triage-labels.md](triage-labels.md)).
+
+- **Work for another role**: when your work leaves another role something to do (a gap or error in its doc, a decision it owns, follow-up work your change causes), open an issue for it and carry on. If it blocks the current task, tell the user as well.
+- **Your own open questions**: before a session ends with questions still open, open an issue for your own role that lists them.
 
 ## When docs disagree
 
