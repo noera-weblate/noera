@@ -9,6 +9,22 @@ How the codebase is laid out and checked. Why we use Godot and C# is recorded in
 - Never hard-code an install path in the repo, and never commit the engine: sessions in git worktrees get a fresh checkout without untracked files.
 - Upgrading Godot means installing the new version and repointing `GODOT`.
 
+## .NET version
+
+- Every C# project targets **`net10.0`** (the LTS release, supported until November 2028). The language version stays at the framework default (C# 14).
+- **One value, set once**: `TargetFramework` lives in a root `Directory.Build.props`, shared by the game project, `Noera.Core` and every test project. `Noera.Core` does not target lower.
+- **SDK pinned in `global.json`**: version `10.0.100` with `rollForward: latestFeature`, so any 10.0 SDK builds the project and SDK 11 never does. CI installs the latest 10.0 SDK.
+- **Why not the Godot default**: Godot 4.7's project template targets `net8.0`, which went out of support in November 2026. Godot treats that value as a minimum and leaves higher targets alone. GdUnit4Net and xUnit both support net10.0.
+- **When the Godot project is created**:
+  - Move `TargetFramework` out of the generated game `.csproj` into `Directory.Build.props`.
+  - Delete the template's `net9.0` line conditioned on Android: we ship desktop only (ADR-0002).
+  - Check that the editor doesn't write a `TargetFramework` back into the `.csproj`. If it does, keep `net10.0` in both places.
+  - Smoke-test net10.0: build, run, and do one Windows export. Fall back to `net8.0` only for a real blocker, and record the reason here.
+- **Upgrading** happens only as its own change recorded here, never as a drive-by bump in a feature PR. Triggers:
+  - Godot's template moves to a newer framework;
+  - our framework approaches end of support;
+  - a library or language feature we need requires it.
+
 ## Layout
 
 `project.godot` sits at the repo root. Folders that are not part of the game (`docs/`, `src/`) contain a `.gdignore` file so the editor skips them.
@@ -76,7 +92,7 @@ Run both after every change:
   - a **content check**: load every `.tres` under `content/`, call `ToCore()` on each, and fail on missing, mistyped or dangling data, such as a rule naming a document field that no document has;
   - a few **key flows with simulated input** per feature, for example dragging and stamping a document, or assigning a **Worker** to a **Gig**.
 
-To confirm when the project is created: GdUnit4 v6 needs Godot 4.5 or newer (4.7.2 is fine), and its C# package lists support for .NET 8 and 9, so match it to the .NET version that Godot 4.7's C# projects target.
+GdUnit4Net (as of November 2026): `gdUnit4.test.adapter` 3.2.0 ships net8.0 and net10.0 builds and requires Godot 4.7. It depends on `gdUnit4.api` 5.1.0-rc6 or later, which is still a prerelease. Pin both when the project is created.
 
 ## Plugins
 
@@ -97,5 +113,4 @@ Every plugin is pinned to an exact version, committed under `addons/` (or pinned
 ## Still open
 
 - **Scene (dialogue) format**: decided together with the writer. Adopting Dialogue Manager or another runtime plugin would need an ADR.
-- **Exact .NET target version**: decided when the Godot project is created.
 - **How the C# projects connect**: by default, Godot's game `.csproj` at the root compiles every `*.cs` file below it, and `.gdignore` doesn't change that. When the project is created, exclude `src/**` from the game project and reference `Noera.Core` with a project reference instead. Also decide whether the GdUnit4Net tests in `tests/` build into the game project or a separate test project.
