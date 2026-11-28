@@ -63,6 +63,7 @@ Translations are monolingual gettext PO files with Korean as the source ([ADR-00
 - **File location**: each feature's `content/` folder holds its `ko.po`, `en.po` and so on. Text that belongs to no feature goes under `shared/` in the same way.
 - **Keys** are lowercase ASCII, separated by dots, starting with the folder name: the feature name, or `shared` (e.g. `inspection.stamp.approve`). Each named thing in the story uses the romanized spelling the writer records (e.g. `story.harin.greeting`).
 - **Korean is edited only in the repo**, never in Weblate.
+- **Agent-drafted English entries are marked `#, fuzzy`** until the writer approves them in Weblate (ADR-0004).
 - **Translator notes are `#.` comments, and never contain the word "fuzzy"**: Godot skips the entry after any comment that contains it.
 - **Every PO file is registered by hand** in the project's translation list (`internationalization/locale/translations` in `project.godot`). An unregistered file is silently ignored.
 
@@ -81,9 +82,10 @@ Run **`dotnet test`** at the repo root after every change. It builds every proje
   - A **content check** arrives with the first `.tres` file: load every `.tres` under `content/`, call `ToCore()` on each, and fail on missing, mistyped or dangling data, such as a rule naming a document field that no document has.
   - A **translation check** arrives with the first PO file, as a suite next to the startup check. It fails when:
     - a PO file isn't registered, or a registered path doesn't exist;
-    - a key that is in a file is missing from what Godot actually loads;
+    - a key that is in a file, in a non-fuzzy entry, is missing from what Godot actually loads (Godot skips fuzzy entries);
     - a key isn't valid or doesn't start with the name of its folder;
-    - a key has no non-empty Korean entry in `ko.po` (empty English entries are allowed);
+    - a key has no non-empty Korean entry in `ko.po` (empty and fuzzy English entries are allowed);
+    - a fuzzy or empty `en.po` entry doesn't return its Korean text through Godot's fallback;
     - the fallback locale isn't `ko`.
 
     It reads the game's `project.godot` from disk: the test project runs under its own project settings, so the game's translation list and fallback locale aren't applied there.
