@@ -9,8 +9,9 @@ own. In WSL, from the Weblate compose folder:
       weblate weblate shell < <checkout>/scripts/weblate_component.py
 
 create: makes the component for <folder> (`shared` or a feature name), named
-and slugged after it. The `shared` component owns the repository (read over
-public HTTPS) and must exist first; every other component links to it.
+and slugged after it. The `shared` component owns the repository (pulled over
+public HTTPS, pushed as pull requests from the bot's fork) and must exist
+first; every other component links to it.
 
 check: reads back every component in the project and prints one line per
 problem, then "CHECK PASSED" or "CHECK FAILED". The shell's exit code doesn't
@@ -35,10 +36,21 @@ def settings(folder: str) -> dict:
     """The component settings for one text folder; create and check share them."""
     owner = folder == REPO_OWNER_COMPONENT
     path = "shared" if owner else f"features/{folder}"
+    repository = (
+        {
+            # Pushes to the noera-weblate fork and opens a PR against main;
+            # linked components use these through the owner.
+            "vcs": "github",
+            "push_on_commit": True,
+            "vcs_params": {},  # create_merge_request defaults to on
+        }
+        if owner
+        else {"vcs": "git"}
+    )
     return {
         "name": folder,
         "slug": folder,
-        "vcs": "git",
+        **repository,
         "repo": REPO if owner else f"weblate://{PROJECT}/{REPO_OWNER_COMPONENT}",
         "push": "",
         "branch": "main",
