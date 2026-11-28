@@ -2,7 +2,7 @@
 
 Weblate is where the writer reviews English game text. It runs on the user's PC: Docker in the WSL distro `Ubuntu-24.04`, from the compose folder `~/weblate-docker`, at `http://localhost:8080`. Why it's set up this way is in #16. How translation files work is in [conventions.md](conventions.md#translation) and [ADR-0004](../adr/0004-monolingual-po-with-korean-source.md).
 
-Weblate only reads the repo for now: it pulls `main` over public HTTPS and has no GitHub credentials.
+Weblate pulls `main` over public HTTPS and sends changes back as pull requests from the `noera-weblate` bot account's fork. It has no write access to `noera`. The bot's token lives only in the compose override.
 
 ## Starting and stopping
 
@@ -14,6 +14,14 @@ Weblate only reads the repo for now: it pulls `main` over public HTTPS and has n
 ## Before working: Update
 
 Weblate never pulls on a schedule, and it can't receive GitHub webhooks. Press **Update** on the `noera` project before reviewing, so the review runs against the latest `main`.
+
+**Review from a personal account, not `admin`.** Its name and email match the reviewer's git identity, because Weblate commits under the account that made the change. `admin` is only for setup.
+
+## After working: Commit
+
+Press **Commit** on the `noera` project at the end of each review session. "Push on commit" is on, so the approvals become a pull request against `main` straight away, instead of waiting for Weblate's 24-hour commit age.
+
+**Merge a Weblate PR only with a merge commit.** Weblate no longer recognises squashed or rebased commits as its own. The repo settings allow only merge commits.
 
 ## Adding a component
 
@@ -36,7 +44,7 @@ Each folder with text is one component in the `noera` project, named and slugged
 
 ## Backups
 
-There are none yet. Translations reach git through the pull requests Weblate opens (being set up under #16), so little is lost with the install. Turn on Weblate's daily backups once uncommitted work or accounts become worth keeping.
+There are none yet. Translations reach git through the pull requests Weblate opens, so little is lost with the install. Turn on Weblate's daily backups once uncommitted work or accounts become worth keeping.
 
 ## Hosted Weblate
 
