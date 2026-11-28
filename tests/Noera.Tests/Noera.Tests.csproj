@@ -1,0 +1,24 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <!-- In-engine tests, kept in their own Godot project so tests and test packages never
+       reach the game export. GdUnit4Net mounts the referenced game project into this
+       project's res:// before a run, so tests load game scenes by their usual paths. -->
+  <PropertyGroup>
+    <!-- Repeated from Directory.Build.props on purpose: the Godot editor ignores that file
+         and writes net8.0 into a Godot .csproj that has no literal TargetFramework. -->
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RootNamespace>Noera.Tests</RootNamespace>
+    <TestFramework>GdUnit4</TestFramework>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <RunSettingsFilePath>$(MSBuildProjectDirectory)/.runsettings</RunSettingsFilePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Since gdUnit4.test.adapter 3.1.0 this is no longer pulled in for you. -->
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="gdUnit4.api" />
+    <PackageReference Include="gdUnit4.test.adapter" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Noera.csproj" />
+  </ItemGroup>
+</Project>

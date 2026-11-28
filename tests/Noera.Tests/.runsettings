@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GdUnit4Net finds Godot through the GODOT_BIN environment variable; never set it here. -->
+<RunSettings>
+  <RunConfiguration>
+    <!-- One Godot instance at a time. -->
+    <MaxCpuCount>1</MaxCpuCount>
+    <TreatNoTestsAsError>true</TreatNoTestsAsError>
+  </RunConfiguration>
+  <GdUnit4>
+    <Parameters>--headless --audio-driver Dummy</Parameters>
+    <DisplayName>FullyQualifiedName</DisplayName>
+  </GdUnit4>
+</RunSettings>
