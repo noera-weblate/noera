@@ -19,7 +19,7 @@ Weblate never pulls on a schedule, and it can't receive GitHub webhooks. Press *
 
 Each folder with text is one component in the `noera` project, named and slugged after its folder, matching its key prefix: `shared`, `inspection` and so on.
 
-- **The developer session that adds a feature's first `ko.po` creates its component** in the same session, once that `ko.po` is on `main` (Weblate reads `main`).
+- **A feature's component is created once its first `ko.po` is on `main`**, not before: Weblate reads `main`.
 - **Create it with [weblate_component.py](../../scripts/weblate_component.py)** through Weblate's shell. In WSL, from the compose folder, with the script read from the repo checkout:
 
   ```sh
