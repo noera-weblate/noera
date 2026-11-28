@@ -14,6 +14,17 @@ When a skill mentions a role (e.g. "apply the AFK-ready triage label"), use the 
 
 Edit the "Label in our tracker" column to match whatever vocabulary you actually use.
 
+## Who opens ready issues
+
+Only `/to-spec` and `/to-tickets` open an issue labelled `ready-for-agent` or `ready-for-human`.
+
+Every other issue an agent opens is an **intake issue**, labelled `needs-triage` plus its session-role label below. That covers handoffs to another role and open questions left at the end of a session, from grilling or from any other work. Its body lists the questions or the outcome wanted, and the issue or PR it came from. It carries no agent brief: the user grills it later, and that grilling writes the spec.
+
+An intake issue never moves to a `ready-*` label itself. After its grilling it closes one of two ways:
+
+- **Work to build**: `/to-spec` or `/to-tickets` opens the ready issues as sub-issues of the intake issue (or linked to it), and the intake issue closes with a comment pointing to them.
+- **A decision or a fact**: it closes with a comment naming the doc or commit that records the answer.
+
 ## Session-role labels
 
 Separate from the triage labels above: every issue also carries the label of the session role (developer, designer, writer; see [roles.md](roles.md)) that owns the work. A session lists its queue with `gh issue list --label role:<role>`.

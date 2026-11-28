@@ -32,6 +32,8 @@ Then read that role's brief, plus the shared layer as [domain.md](domain.md) des
 
 Issues are each role's queue: a session finds its work with `gh issue list --label role:<role>`. Anything a later session has to pick up goes there, labelled for the role that owns it (see [triage-labels.md](triage-labels.md)).
 
+Both kinds of issue below are intake issues: label them `needs-triage`, never `ready-for-agent` or `ready-for-human`, and say where they came from (issue or PR). [triage-labels.md](triage-labels.md#who-opens-ready-issues) says why and how they close.
+
 - **Work for another role**: when your work leaves another role something to do (a gap or error in its doc, a decision it owns, follow-up work your change causes), open an issue for it and carry on. If it blocks the current task, tell the user as well. Describe the outcome the owning role must deliver: what the player sees, and when it is done. The owning role decides how it is built and checks how the engine behaves.
 - **Your own open questions**: before a session ends with questions still open, open an issue for your own role that lists them.
 
