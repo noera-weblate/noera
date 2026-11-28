@@ -42,3 +42,7 @@ A statement in any other compartment loses; open a handoff issue against the com
 ## Adding a role
 
 Add a `docs/<role>/README.md` brief, a row in the table above, and a `role:<role>` label.
+
+## Checking the structure
+
+Run `python scripts/check_docs.py` to check these rules locally (index coverage, the role table, ADR numbering, relative links); CI runs it on every pull request.
