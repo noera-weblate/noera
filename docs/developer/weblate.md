@@ -7,9 +7,9 @@ Weblate only reads the repo for now: it pulls `main` over public HTTPS and has n
 ## Starting and stopping
 
 - **It runs only when started by hand.** Nothing keeps it alive: WSL stops about 3 minutes after its last process exits, and that takes Weblate down.
-- **Start** it by opening a WSL terminal on `Ubuntu-24.04` and leaving it open. The containers start on their own with WSL and answer in under a minute.
-- **Stop** it by closing that terminal, or with `docker compose down` in the compose folder. The data stays in Docker volumes.
-- **A developer session asks the user before using Weblate when it isn't running.** It doesn't start WSL or work around Weblate unasked.
+- **Start** it by opening a WSL terminal on `Ubuntu-24.04` and leaving it open. The containers start on their own with WSL and answer in under a minute. If they don't (after a `docker compose down`, say), run `docker compose up -d` in the compose folder.
+- **Stop** it by closing that terminal: WSL, and Weblate with it, stops about 3 minutes later. The data stays in Docker volumes.
+- **A developer session asks the user before using Weblate when it isn't running.** It doesn't start WSL or work around Weblate unasked. Check with `wsl -l -v` or by loading `http://localhost:8080`, never with `wsl -d`, which starts the distro.
 
 ## Before working: Update
 
