@@ -12,7 +12,7 @@ _Avoid_: Worker (before acceptance)
 _Korean_: 지원자
 
 **Worker**:
-An **Applicant** the player accepted as allowed to work in the area, who can now be assigned to a **Gig**. A **Worker** does not necessarily live in the town. The change from **Applicant** to **Worker** happens once and is never reversed.
+An **Applicant** the player accepted as allowed to work in the area for that day, who can now be assigned to a **Gig**. A **Worker** does not necessarily live in the town. Being a **Worker** lasts only that day: a **Worker** who comes back on a later day arrives as an **Applicant** and goes through a new **Inspection**. Within the day, being a **Worker** is never re-checked or revoked.
 _Korean_: 일꾼
 
 **Branch Manager**:
@@ -35,11 +35,11 @@ _Korean_: 인력 사무소
 ### Play
 
 **Inspection**:
-The document puzzle in which the player judges one **Applicant**, accepting or rejecting them.
+The document puzzle in which the player judges one **Applicant**, accepting or rejecting them. A person goes through at most one **Inspection** a day: a rejected **Applicant** does not come back the same day. Each **Inspection** treats the **Applicant** as someone the **Labour Agency** has never seen: earlier **Inspections** play no part in it.
 _Korean_: 심사
 
 **Gig**:
-A place in the town that a **Worker** can be assigned to.
+A place in the town that a **Worker** can be assigned to. An assignment to a **Gig** lasts only that day.
 _Avoid_: Workplace
 _Korean_: 일거리
 
