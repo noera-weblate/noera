@@ -29,7 +29,7 @@ NOT_COMPARTMENTS = {"agents", "adr"}  # shared folders under docs/
 FENCE = re.compile(r"^[ \t]*(```|~~~).*?^[ \t]*\1[ \t]*$", re.M | re.S)
 INLINE_CODE = re.compile(r"`[^`\n]*`")
 INLINE_LINK = re.compile(r"\[[^\]]*\]\(\s*(<[^>]*>|[^)\s]+)(?:\s+[\"'][^)]*)?\)")
-REF_LINK = re.compile(r"^[ \t]*\[[^\]]+\]:[ \t]*(\S+)", re.M)
+REF_LINK = re.compile(r"^[ \t]*\[(?!\^)[^\]]+\]:[ \t]*(\S+)", re.M)
 SCHEME = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 ADR_NAME = re.compile(r"^(\d{4})-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
 ROLE_NAME = re.compile(r"^[a-z][a-z0-9-]*$")
@@ -244,7 +244,7 @@ def main():
         print(f"[{rule}] {path}: {message}")
         if annotate:
             print(f"::error file={path.rstrip('/')},title=docs check ({rule})::{message}")
-    print(f"\ndocs check failed: {len(violations)} violation(s)", file=sys.stderr)
+    print(f"\ndocs check failed: {len(violations)} violation(s)")
     return 1
 
 
