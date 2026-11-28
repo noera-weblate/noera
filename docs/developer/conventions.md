@@ -31,7 +31,7 @@ How the codebase is laid out and checked. Why we use Godot and C# is recorded in
 /
 ├── project.godot
 ├── Noera.csproj         # the game project (Godot.NET.Sdk)
-├── Noera.slnx           # every C# project
+├── Noera.sln            # every C# project
 ├── Directory.Build.props
 ├── Directory.Packages.props
 ├── global.json
@@ -54,9 +54,23 @@ How the codebase is laid out and checked. Why we use Godot and C# is recorded in
 └── docs/
 ```
 
+### Feature rules
+
+- The top level stays **coarse**: only `inspection/`, `town/` and `story/`. Anything finer is a subfolder and can be rearranged freely.
+- Adding a feature means adding a folder; removing one means deleting its folder in `features/` and in `src/Noera.Core/`.
+- **Features do not reach into each other's internals.** They hand data to each other only through small, explicit types in `Noera.Core`. The main one is accepted **Workers** passing from **Inspection** to the town.
+- `shared/` is for infrastructure only. Game-specific code belongs to a feature, even when two features use it. Move it deliberately when sharing is real.
+
+### Rules versus engine
+
+- **Game rules live in `Noera.Core`**: judging an **Applicant** against rules, the reasons for rejecting them, assigning **Workers** to **Gigs**, town calculations, save data. That library does not reference Godot.
+- **Godot-side code in `features/`** turns rules into scenes, input and display. It calls into `Noera.Core`, never the other way round.
+- **Signals are connected in code**, never in the editor.
+- **Scene files (`.tscn`) stay structural**: node tree, layout, art. Behaviour lives in C#.
+
 ## C# projects
 
-Four projects, all listed in `Noera.slnx`:
+Four projects, all listed in `Noera.sln`:
 
 | Project | SDK | References | Purpose |
 |---|---|---|---|
@@ -75,24 +89,12 @@ Four projects, all listed in `Noera.slnx`:
   - Before a run, GdUnit4Net mounts the game project into the test project's `res://`, so tests load game scenes by their usual paths (`res://features/...`).
   - This relies on `gdUnit4.api` 5.1.0-rc7, still a prerelease. Its guide is `Api/doc/multi-project.md` in the gdUnit4Net repository.
   - Limits: a test file at the same `res://` path as a game file hides it; restart-only project settings come from the test project's `project.godot`; the game's GDExtensions are not loaded.
-- **One solution, `Noera.slnx`**, holds every project, so a bare `dotnet build` or `dotnet test` at the root covers them all. Godot 4.6+ finds a `.slnx` that contains the game project. Never keep a `.sln` beside it: Godot errors when two solutions contain the game project.
+- **One solution, `Noera.sln`**, holds every project, so a bare `dotnet build` or `dotnet test` at the root covers them all. Keep the `.sln` format that Godot writes; don't convert to `.slnx` (Godot errors when two solutions contain the game project).
+- **Never use the editor's "Create C# solution" action** once these files exist: per Godot's source, it overwrites the game `.csproj` (after a confirmation dialog). Not checked on the scaffold.
 - **Shared build settings live in `Directory.Build.props`**, for every project: `TargetFramework` (see .NET version), `<Nullable>enable</Nullable>`, `<ImplicitUsings>enable</ImplicitUsings>` and `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>`. If Godot's generated code ever raises a warning, suppress that warning ID alone, with a comment saying why.
 - **Package versions live in `Directory.Packages.props`** (central package management). A `<PackageReference>` in a `.csproj` carries no version. Godot.NET.Sdk works with this unchanged.
+- **`Noera.Core.Tests` uses xUnit v3**: packages `xunit.v3`, `xunit.runner.visualstudio` and `Microsoft.NET.Test.Sdk`, with `<OutputType>Exe</OutputType>`. On the scaffold, versions 3.1.0, 3.1.4 and 17.14.1 worked; pin the then-current releases when the project is created.
 - **Git ignores** `.godot/`, `bin/`, `obj/` and `tests/Noera.Tests/gdunit4_testadapter_v5/` (GdUnit4Net writes its test runner there on each run).
-
-### Feature rules
-
-- The top level stays **coarse**: only `inspection/`, `town/` and `story/`. Anything finer is a subfolder and can be rearranged freely.
-- Adding a feature means adding a folder; removing one means deleting its folder in `features/` and in `src/Noera.Core/`.
-- **Features do not reach into each other's internals.** They hand data to each other only through small, explicit types in `Noera.Core`. The main one is accepted **Workers** passing from **Inspection** to the town.
-- `shared/` is for infrastructure only. Game-specific code belongs to a feature, even when two features use it. Move it deliberately when sharing is real.
-
-### Rules versus engine
-
-- **Game rules live in `Noera.Core`**: judging an **Applicant** against rules, the reasons for rejecting them, assigning **Workers** to **Gigs**, town calculations, save data. That library does not reference Godot.
-- **Godot-side code in `features/`** turns rules into scenes, input and display. It calls into `Noera.Core`, never the other way round.
-- **Signals are connected in code**, never in the editor.
-- **Scene files (`.tscn`) stay structural**: node tree, layout, art. Behaviour lives in C#.
 
 ## Content
 
