@@ -10,7 +10,7 @@ Issues live in GitHub Issues on `sylvia-moonfish/game3` (via the `gh` CLI). See 
 
 ### Triage labels
 
-Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. Session-role labels: `role:developer`, `role:designer`, `role:writer`. See `docs/agents/triage-labels.md`.
+Label strings for triage states and session roles: see `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
