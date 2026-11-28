@@ -6,6 +6,8 @@ Every session works as one session role: `developer`, `designer`, or `writer`. B
 
 Before any git work, run `git fetch --prune`. The user merges PRs and deletes their branches on GitHub, so the local copy goes stale between sessions. When the current branch's upstream is gone after the fetch, start new work on a fresh branch from `origin/main`.
 
+Name a branch `<prefix>/<topic>`, where the prefix is your session role (`dev/`, `design/`, `writer/`), or `chore/` for retros and agent setup.
+
 ## Agent skills
 
 ### Issue tracker
