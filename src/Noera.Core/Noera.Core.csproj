@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Game rules. No Godot package on purpose: `using Godot;` here must fail to build. -->
+  <PropertyGroup>
+    <RootNamespace>Noera.Core</RootNamespace>
+  </PropertyGroup>
+</Project>
