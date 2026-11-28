@@ -88,6 +88,7 @@ Every plugin is pinned to an exact version, committed under `addons/` (or pinned
 
 ## Still open
 
+- **Where content resource classes live**: they derive from Godot's `Resource`, so they can't be in `Game3.Core`. Still to decide: whether they live Godot-side and are mapped to plain Core types when loaded, or something else.
 - **Scene (dialogue) format**: decided together with the writer. Adopting Dialogue Manager or another runtime plugin would need an ADR.
 - **Exact .NET target version**: decided when the Godot project is created.
 - **How the C# projects connect**: by default, Godot's game `.csproj` at the root compiles every `*.cs` file below it, and `.gdignore` doesn't change that. When the project is created, exclude `src/**` from the game project and reference `Game3.Core` with a project reference instead. Also decide whether the GdUnit4Net tests in `tests/` build into the game project or a separate test project.
