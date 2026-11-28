@@ -52,8 +52,18 @@ Never use the editor's **"Create C# solution"** action. Per Godot's source, it o
   - From then on, scenes and UI work only with Core objects. Rules return plain Core results (e.g. a `Verdict`) for the UI to display.
   - Data flows into Core only through `ToCore()`. Core never sees a Godot type.
 - **Adding a field means adding it in both places**: the resource class and the Core type, then wiring it in `ToCore()`.
-- **No player-facing text inside content or code.** Resources and scenes hold translation keys; the text lives in Godot translation files (CSV or PO) under `content/`.
+- **No player-facing text inside content or code.** Resources and scenes hold translation keys; the text lives in translation files (see below).
 - **Documents are built at runtime** from data plus templates, never drawn into images, so they can be translated.
+
+## Translation
+
+Translations are monolingual gettext PO files with Korean as the source ([ADR-0004](../adr/0004-monolingual-po-with-korean-source.md)).
+
+- **File location**: each feature's `content/` folder holds its `ko.po`, `en.po` and so on. Text that belongs to no feature goes in `shared/content/` the same way.
+- **Keys** are lowercase ASCII words separated by dots, starting with the folder name: the feature name, or `shared` (e.g. `inspection.stamp.approve`). Named story things use the romanized spelling the writer records (e.g. `story.harin.greeting`).
+- **Korean is edited only in the repo**, never in Weblate.
+- **Translator notes are `#.` comments, and never contain the word "fuzzy"**: Godot skips the entry after any comment that contains it.
+- **Every PO file is registered by hand** in the project's translation list (`internationalization/locale/translations` in `project.godot`). An unregistered file is silently ignored.
 
 ## Pixel rendering
 
@@ -68,6 +78,14 @@ Run **`dotnet test`** at the repo root after every change. It builds every proje
 - **`Noera.Tests`** (GdUnit4Net) covers the Godot side and is kept deliberately small. Suites that need the engine are marked `[RequireGodotRuntime]`. It is a separate Godot project, so tests never reach the game export; GdUnit4Net mounts the game into its `res://`, so tests load game scenes by their usual paths.
   - The **startup check** loads the boot scene and every feature's main scene, and fails on any engine error.
   - A **content check** arrives with the first `.tres` file: load every `.tres` under `content/`, call `ToCore()` on each, and fail on missing, mistyped or dangling data, such as a rule naming a document field that no document has.
+  - A **translation check** arrives with the first PO file, as a suite next to the startup check. It fails when:
+    - a PO file isn't registered, or a registered path doesn't exist;
+    - a key that is in a file is missing from what Godot actually loads;
+    - a key isn't valid or doesn't start with the name of its folder;
+    - a key has no non-empty Korean entry in `ko.po` (empty English entries are allowed);
+    - the fallback locale isn't `ko`.
+
+    It reads the game's `project.godot` from disk: the test project runs under its own project settings, so the game's translation list and fallback locale aren't applied there.
   - A few **key flows with simulated input** per feature, for example dragging and stamping a document, or assigning a **Worker** to a **Gig**.
   - Limits of the mounted game: a test file at the same `res://` path as a game file hides it; restart-only project settings come from the test project's `project.godot`; the game's GDExtensions are not loaded.
 
