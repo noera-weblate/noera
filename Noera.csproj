@@ -1,0 +1,20 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <PropertyGroup>
+    <!-- Repeated from Directory.Build.props on purpose: the Godot editor ignores that file.
+         When this file has no literal TargetFramework, the editor writes net8.0 here,
+         keeps a .csproj.old, and the build fails against Noera.Core (error NU1201). -->
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RootNamespace>Noera</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- A .csproj compiles every *.cs below it, and .gdignore does not change that.
+         Without these, Noera.Core types are compiled twice: warning CS0436, which
+         TreatWarningsAsErrors turns into a build failure. Core comes in by reference. -->
+    <Compile Remove="src/**" />
+    <Compile Remove="tests/**" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="src/Noera.Core/Noera.Core.csproj" />
+  </ItemGroup>
+</Project>
