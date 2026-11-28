@@ -16,7 +16,7 @@ Issues live in GitHub Issues on `sylvia-moonfish/noera`. Read, create or edit on
 
 ### Triage labels
 
-Label strings for triage states and session roles: see `docs/agents/triage-labels.md`.
+Before labelling a new issue, read `docs/agents/triage-labels.md`: only `/to-spec` and `/to-tickets` open `ready-*` issues, and every other issue is a `needs-triage` intake issue. It also maps triage states and session roles to label strings.
 
 ### Domain docs
 
