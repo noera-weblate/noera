@@ -52,5 +52,9 @@ jobs:
           chmod +x "$bin"
           echo "GODOT_BIN=$bin" >> "$GITHUB_ENV"
 
+      # Before dotnet test: the test run writes GdUnit4's generated runner into the test project.
+      - name: dotnet format
+        run: dotnet format Noera.sln --verify-no-changes
+
       - name: dotnet test
         run: dotnet test

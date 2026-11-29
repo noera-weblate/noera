@@ -66,7 +66,7 @@ Translations are monolingual gettext PO files with Korean as the source ([ADR-00
 - **Korean is edited only in the repo**, never in Weblate.
 - **The game's name is the key `shared.title`**: Godot translates the project name for the window title. Never put a literal name back in the project name. The custom user directory pins the save folder to the codename (`%APPDATA%\Noera`), because Godot names that folder after the raw project name.
 - **The Windows exe's Product name and File description are the English title in every locale**, as the Windows Desktop export preset sets them. Programs in Korea commonly carry an English name outside the program, and the exe holds only one string per field.
-- **Agent-drafted English entries are marked `#, fuzzy`** until the writer approves them in Weblate (ADR-0004). **English the user states directly is committed non-fuzzy**: no agent drafted it.
+- **Agent-drafted English entries are marked `#, fuzzy`** until the writer approves them in Weblate (ADR-0004). **English the user states directly is committed non-fuzzy**: no agent drafted it. English in a `ready-*` issue counts as stated only where the issue marks it as the user's wording; any other English in a spec is agent-drafted.
 - **Translator notes are `#.` comments, and never contain the word "fuzzy"**: Godot skips the entry after any comment that contains it.
 - **Every PO file is registered by hand** in the project's translation list (`internationalization/locale/translations` in `project.godot`). An unregistered file is silently ignored.
 - **Each folder's first `ko.po` also gets a Weblate component**: see [weblate.md](weblate.md).
@@ -79,6 +79,8 @@ Translations are monolingual gettext PO files with Korean as the source ([ADR-00
 ## Tests and checks
 
 Run **`dotnet test`** at the repo root after every change. It builds every project and runs both test projects. The in-engine suite needs `GODOT_BIN` set. CI runs the same command on every pull request.
+
+CI also runs **`dotnet format Noera.sln --verify-no-changes`**, which fails on C# whitespace that differs from `.editorconfig`. Run `dotnet format Noera.sln` to fix it. It doesn't check line length.
 
 - **`Noera.Core.Tests`** (xUnit) covers the bulk of the logic. It is fast and does not need Godot. Tests build Core types directly in code and never load `.tres` files.
 - **`Noera.Tests`** (GdUnit4Net) covers the Godot side and is kept deliberately small. Suites that need the engine are marked `[RequireGodotRuntime]`. It is a separate Godot project, so tests never reach the game export; GdUnit4Net mounts the game into its `res://`, so tests load game scenes by their usual paths.
