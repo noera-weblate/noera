@@ -11,7 +11,8 @@ Rules:
          row, and every compartment folder has a row in the table
   adr    docs/adr/ holds only NNNN-slug.md files, numbered 0001.. with no
          gaps or duplicates
-  links  every relative Markdown link in AGENTS.md and docs/ resolves
+  links  every relative Markdown link in AGENTS.md and docs/ resolves, and a
+         #fragment on a link to a Markdown file names one of its headings
 """
 
 import os
@@ -33,6 +34,7 @@ REF_LINK = re.compile(r"^[ \t]*\[(?!\^)[^\]]+\]:[ \t]*(\S+)", re.M)
 SCHEME = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 ADR_NAME = re.compile(r"^(\d{4})-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
 ROLE_NAME = re.compile(r"^[a-z][a-z0-9-]*$")
+HEADING = re.compile(r"^[ \t]{0,3}#{1,6}[ \t]+(.*?)(?:[ \t]+#+)?[ \t]*$", re.M)
 
 violations = []
 
@@ -87,6 +89,31 @@ def resolve(source_rel, target):
     if normal == ".." or normal.startswith("../"):
         return ""
     return normal
+
+
+def fragment(target):
+    """The #fragment of a link, decoded; "" when it has none."""
+    if "#" not in target:
+        return ""
+    return unquote(target.split("#", 1)[1])
+
+
+def anchors(rel):
+    """The anchors GitHub generates for the headings of a Markdown file.
+
+    GitHub lowercases the heading's text, drops punctuation other than
+    hyphens and underscores, turns spaces into hyphens, and suffixes repeats
+    with -1, -2 and so on.
+    """
+    found, seen = set(), {}
+    for heading in HEADING.findall(FENCE.sub("", read(rel))):
+        text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", heading)  # link text only
+        text = re.sub(r"[`*]", "", text)
+        slug = re.sub(r"[^\w\- ]", "", text.strip().lower()).replace(" ", "-")
+        count = seen.get(slug, 0)
+        seen[slug] = count + 1
+        found.add(slug if count == 0 else f"{slug}-{count}")
+    return found
 
 
 def table_rows(text):
@@ -218,13 +245,18 @@ def check_links():
         files += sorted(p.relative_to(ROOT).as_posix() for p in DOCS.rglob("*.md"))
     for rel in files:
         for target in link_targets(read(rel)):
-            resolved = resolve(rel, target)
+            if target.startswith("#"):
+                resolved = rel  # a heading in this same file
+            else:
+                resolved = resolve(rel, target)
             if resolved is None:
                 continue
             if resolved == "":
                 fail("links", rel, f"link '{target}' points outside the repo")
             elif not exists_exact(resolved):
                 fail("links", rel, f"broken link '{target}' ({resolved} does not exist; names are case-sensitive)")
+            elif resolved.endswith(".md") and fragment(target) and fragment(target) not in anchors(resolved):
+                fail("links", rel, f"broken link '{target}' ({resolved} has no heading with anchor #{fragment(target)})")
 
 
 def main():
