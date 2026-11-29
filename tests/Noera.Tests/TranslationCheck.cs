@@ -7,13 +7,13 @@ using static GdUnit4.Assertions;
 
 /// <summary>
 /// Proves the game's PO files follow the translation conventions and that Godot turns them into
-/// the text a player sees, including the window title.
+/// the text a player sees, including the window title and the Windows exe's program name.
 /// </summary>
 /// <remarks>
 /// <para>
-/// The game's <c>project.godot</c> is read from disk: this test project runs under its own
-/// project settings, so the game's translation list, fallback locale and name aren't applied
-/// here. Runtime <c>ProjectSettings</c> can't stand in for them either.
+/// The game's <c>project.godot</c> and <c>export_presets.cfg</c> are read from disk: this test
+/// project runs under its own project settings, so the game's translation list, fallback locale
+/// and name aren't applied here. Runtime <c>ProjectSettings</c> can't stand in for them either.
 /// </para>
 /// <para>
 /// Godot reads the fallback locale once, at startup, from this test project's
@@ -28,6 +28,7 @@ public class TranslationCheck
 {
     private const string KoreanTitle = "노에라 인력 사무소";
     private const string EnglishTitle = "Noera: Labour Agency";
+    private const string TitleKey = "shared.title";
 
     [TestCase]
     public void TranslationFilesFollowTheConventions()
@@ -134,6 +135,43 @@ public class TranslationCheck
             .IsEmpty();
     }
 
+    [TestCase]
+    public void WindowsExeIsNamedTheEnglishTitle()
+    {
+        var game = GameTranslations.Load();
+        var problems = new List<string>();
+
+        string expected;
+        using (var domain = new CheckDomain(game))
+        {
+            expected = domain.Translate(TitleKey, "en_US");
+        }
+
+        var presets = game.WindowsPresets();
+        if (presets.Count == 0)
+        {
+            problems.Add("export_presets.cfg has no Windows Desktop preset.");
+        }
+
+        foreach (var preset in presets)
+        {
+            var fields = new[] { ("Product name", preset.ProductName), ("File description", preset.FileDescription) };
+            foreach (var (field, value) in fields)
+            {
+                if (value != expected)
+                {
+                    problems.Add(
+                        $"The Windows Desktop preset '{preset.Name}' sets {field} to '{value}', " +
+                        $"not '{expected}' ('{TitleKey}' under 'en_US').");
+                }
+            }
+        }
+
+        AssertThat(problems)
+            .OverrideFailureMessage("Windows exe name problems:\n" + string.Join("\n", problems))
+            .IsEmpty();
+    }
+
     private static bool IsValidKey(string key) => Regex.IsMatch(key, @"^[a-z0-9_]+(\.[a-z0-9_]+)+$");
 
     /// <summary>A translation domain of its own holding the game's registered translations.</summary>
@@ -167,7 +205,13 @@ public class TranslationCheck
         IReadOnlyList<PoEntry> Entries,
         Translation? Loaded);
 
-    /// <summary>The game's translation settings and PO files, as on disk and as Godot loads them.</summary>
+    /// <summary>The strings Godot's Windows exporter writes into the exe's version resource.</summary>
+    private sealed record WindowsPreset(string Name, string ProductName, string FileDescription);
+
+    /// <summary>
+    /// The game's translation settings and PO files, as on disk and as Godot loads them, and the
+    /// export presets that carry its title.
+    /// </summary>
     private sealed class GameTranslations
     {
         private const string ResPrefix = "res://";
@@ -227,6 +271,30 @@ public class TranslationCheck
                 .FirstOrDefault(entry => entry.Key == key && !entry.IsFuzzy && entry.Text.Length > 0);
             text = entry?.Text ?? string.Empty;
             return entry is not null;
+        }
+
+        /// <summary>Every preset in the game's <c>export_presets.cfg</c> that exports for Windows.</summary>
+        public List<WindowsPreset> WindowsPresets()
+        {
+            var path = System.IO.Path.Combine(Root, "export_presets.cfg");
+            if (!File.Exists(path))
+            {
+                return [];
+            }
+
+            var presets = ReadSettings(path);
+            return presets.GetSections()
+                .Where(section => Regex.IsMatch(section, @"^preset\.\d+$"))
+                .Where(section => (string)presets.GetValue(section, "platform", string.Empty) == "Windows Desktop")
+                .Select(section =>
+                {
+                    var options = section + ".options";
+                    return new WindowsPreset(
+                        (string)presets.GetValue(section, "name", string.Empty),
+                        (string)presets.GetValue(options, "application/product_name", string.Empty),
+                        (string)presets.GetValue(options, "application/file_description", string.Empty));
+                })
+                .ToList();
         }
 
         private static ConfigFile ReadSettings(string path)
