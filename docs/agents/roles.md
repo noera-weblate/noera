@@ -47,6 +47,8 @@ Precedence, highest first:
 
 A statement in any other compartment loses; open a handoff issue against the compartment that holds it.
 
+When you change an ADR or a glossary entry, search the compartments for the rules it changed, and open a handoff issue for each one that now disagrees.
+
 ## Adding a role
 
 Add a `docs/<role>/README.md` brief, a row in the table above, and a `role:<role>` label.
