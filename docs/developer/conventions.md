@@ -8,8 +8,8 @@ Why we use Godot and C# is recorded in [ADR-0002](../adr/0002-godot-csharp-engin
 
 - The engine is the Godot .NET build, installed **outside the repo**. Its version is the one in the `Godot.NET.Sdk/…` attribute of [Noera.csproj](../../Noera.csproj).
 - Scripts, tests and docs find it through the user-level **`GODOT_BIN`** environment variable, which points at the console executable (`…_mono_win64_console.exe`) so that command-line output shows up. The name is GdUnit4Net's: its test adapter reads `GODOT_BIN` and has no fallback, so we use one variable for everything.
-- If GdUnit4 reports `GODOT_BIN` as unset although it is set, the shell started before the variable existed. Read it from the user environment (`[Environment]::GetEnvironmentVariable('GODOT_BIN','User')` in PowerShell) and pass it to `dotnet test`.
 - **Engine behaviour is read in the engine source**, a checkout of the matching `-stable` tag that the user-level **`GODOT_SRC`** variable points at. Run an in-engine probe only to confirm what the source says, and cite the source file when a doc or ADR relies on the behaviour.
+- If `GODOT_BIN` or `GODOT_SRC` is empty in your shell, or GdUnit4 reports `GODOT_BIN` as unset, the shell started before the variable existed. Read it from the user environment (`[Environment]::GetEnvironmentVariable('GODOT_SRC','User')` in PowerShell) and pass it on, for example to `dotnet test`.
 - Never hard-code an install path in the repo, and never commit the engine: sessions in git worktrees get a fresh checkout without untracked files.
 
 ## Upgrades
