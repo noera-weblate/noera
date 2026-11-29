@@ -80,6 +80,8 @@ Translations are monolingual gettext PO files with Korean as the source ([ADR-00
 
 Run **`dotnet test`** at the repo root after every change. It builds every project and runs both test projects. The in-engine suite needs `GODOT_BIN` set. CI runs the same command on every pull request.
 
+CI also runs **`dotnet format Noera.sln --verify-no-changes`**, which fails on C# whitespace that differs from `.editorconfig`. Run `dotnet format Noera.sln` to fix it. It doesn't check line length.
+
 - **`Noera.Core.Tests`** (xUnit) covers the bulk of the logic. It is fast and does not need Godot. Tests build Core types directly in code and never load `.tres` files.
 - **`Noera.Tests`** (GdUnit4Net) covers the Godot side and is kept deliberately small. Suites that need the engine are marked `[RequireGodotRuntime]`. It is a separate Godot project, so tests never reach the game export; GdUnit4Net mounts the game into its `res://`, so tests load game scenes by their usual paths.
   - The **startup check** loads the boot scene and every feature's main scene, and fails on any engine error.
