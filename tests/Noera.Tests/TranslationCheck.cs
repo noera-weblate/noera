@@ -155,7 +155,8 @@ public class TranslationCheck
 
         foreach (var preset in presets)
         {
-            foreach (var (field, value) in new[] { ("Product name", preset.ProductName), ("File description", preset.FileDescription) })
+            var fields = new[] { ("Product name", preset.ProductName), ("File description", preset.FileDescription) };
+            foreach (var (field, value) in fields)
             {
                 if (value != expected)
                 {
@@ -207,7 +208,10 @@ public class TranslationCheck
     /// <summary>The strings Godot's Windows exporter writes into the exe's version resource.</summary>
     private sealed record WindowsPreset(string Name, string ProductName, string FileDescription);
 
-    /// <summary>The game's translation settings and PO files, as on disk and as Godot loads them.</summary>
+    /// <summary>
+    /// The game's translation settings and PO files, as on disk and as Godot loads them, and the
+    /// export presets that carry its title.
+    /// </summary>
     private sealed class GameTranslations
     {
         private const string ResPrefix = "res://";
@@ -282,10 +286,14 @@ public class TranslationCheck
             return presets.GetSections()
                 .Where(section => Regex.IsMatch(section, @"^preset\.\d+$"))
                 .Where(section => (string)presets.GetValue(section, "platform", string.Empty) == "Windows Desktop")
-                .Select(section => new WindowsPreset(
-                    (string)presets.GetValue(section, "name", string.Empty),
-                    (string)presets.GetValue(section + ".options", "application/product_name", string.Empty),
-                    (string)presets.GetValue(section + ".options", "application/file_description", string.Empty)))
+                .Select(section =>
+                {
+                    var options = section + ".options";
+                    return new WindowsPreset(
+                        (string)presets.GetValue(section, "name", string.Empty),
+                        (string)presets.GetValue(options, "application/product_name", string.Empty),
+                        (string)presets.GetValue(options, "application/file_description", string.Empty));
+                })
                 .ToList();
         }
 
