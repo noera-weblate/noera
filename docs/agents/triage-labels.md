@@ -25,6 +25,8 @@ An intake issue never moves to a `ready-*` label itself. After its grilling it c
 - **Work to build**: `/to-spec` or `/to-tickets` opens the ready issues as sub-issues of the intake issue (or linked to it), and the intake issue closes with a comment pointing to them.
 - **A decision or a fact**: it closes with a comment naming the doc or commit that records the answer.
 
+A ready issue with sub-issues is a **parent**, such as a spec that `/to-tickets` split. Work its sub-issues, never the parent itself. The parent closes, with a comment pointing to them, once its last sub-issue closes.
+
 ## Session-role labels
 
 Separate from the triage labels above: every issue also carries the label of the session role (developer, designer, writer; see [roles.md](roles.md)) that owns the work. A session lists its queue with `gh issue list --label role:<role>`.
