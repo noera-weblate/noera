@@ -1,6 +1,6 @@
 msgid ""
-msgstr "Language: ko\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPO-Revision-Date: 2026-11-29 03:26+0000\nLast-Translator: sylvia-moonfish <sylvia.moonfish@gmail.com>\nLanguage-Team: Korean <http://localhost:8080/projects/noera/shared/ko/>\nPlural-Forms: nplurals=1; plural=0;\nX-Generator: Weblate 2026.11.2\n"
+msgstr "Language: ko\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPO-Revision-Date: 2026-11-29 03:27+0000\nLast-Translator: sylvia-moonfish <sylvia.moonfish@gmail.com>\nLanguage-Team: Korean <http://localhost:8080/projects/noera/shared/ko/>\nPlural-Forms: nplurals=1; plural=0;\nX-Generator: Weblate 2026.11.2\n"
 
 #. Game title, shown in the window title bar.
 msgid "shared.title"
-msgstr "노에라 인력 사무소 테스트"
+msgstr "노에라 인력 사무소"
