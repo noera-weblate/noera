@@ -31,9 +31,17 @@ if (-not (Test-Path $templates)) {
 
 # The output path comes from the preset, so the exe lands where the preset says.
 $presets = Get-Content (Join-Path $repo 'export_presets.cfg') -Raw
-$section = [regex]::Match($presets, "(?ms)^name=`"$([regex]::Escape($Preset))`"$.*?^export_path=`"([^`"]*)`"")
-if (-not $section.Success) { throw "export_presets.cfg has no preset named '$Preset' with an export_path." }
-$output = Join-Path $repo $section.Groups[1].Value
+$sections = [regex]::Split($presets, '(?m)^(?=\[)')
+$main = $sections | Where-Object { $_ -match '^\[preset\.\d+\]' -and $_ -match "(?m)^name=`"$([regex]::Escape($Preset))`"\r?$" } | Select-Object -First 1
+$path = if ($main) { [regex]::Match($main, '(?m)^export_path="([^"]*)"') }
+if (-not $path -or -not $path.Success) { throw "export_presets.cfg has no preset named '$Preset' with an export_path." }
+$output = Join-Path $repo $path.Groups[1].Value
+$id = [regex]::Match($main, '^\[preset\.(\d+)\]').Groups[1].Value
+$options = $sections | Where-Object { $_ -match "^\[preset\.$id\.options\]" } | Select-Object -First 1
+# 0 = no console wrapper, 1 = debug only (Godot's default), 2 = debug and release.
+$wrapperMode = 1
+$setting = if ($options) { [regex]::Match($options, '(?m)^debug/export_console_wrapper=(\d)') }
+if ($setting -and $setting.Success) { $wrapperMode = [int]$setting.Groups[1].Value }
 New-Item -ItemType Directory -Force (Split-Path $output) | Out-Null
 
 $started = Get-Date
@@ -57,8 +65,17 @@ if (-not $exe -or $exe.LastWriteTime -lt $started) {
     throw "The export wrote no new $output. Log: $log"
 }
 
-"exe: $($exe.FullName)"
-$exe.VersionInfo | Format-List ProductName, FileDescription, CompanyName, LegalCopyright, FileVersion, ProductVersion, Language
+# The export writes the console wrapper (<name>.console.exe) only as the preset's
+# debug/export_console_wrapper says. A wrapper left by an earlier debug export also gets its
+# timestamp and version info rewritten, so the setting decides whether it belongs to this build.
+$files = @($exe)
+if ($wrapperMode -eq 2 -or ($wrapperMode -eq 1 -and $Debug)) {
+    $files += Get-Item ([IO.Path]::ChangeExtension($output, '.console.exe'))
+}
+foreach ($file in $files) {
+    "exe: $($file.FullName)"
+    $file.VersionInfo | Format-List ProductName, FileDescription, CompanyName, LegalCopyright, FileVersion, ProductVersion, Language
+}
 
 $changed = git -C $repo status --porcelain --untracked-files=no
 if ($changed) { "tracked files the export changed:"; $changed } else { 'tracked files the export changed: none' }
