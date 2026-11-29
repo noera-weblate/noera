@@ -8,7 +8,6 @@ The writer writes the story in Korean, but the repo is run in English. We make *
 - **One Korean word per glossary term.** Each `GLOSSARY.md` term carries a `_Korean_` line, and Korean drafts and game text use that word and no synonym, so the English and Korean vocabularies stay one-to-one.
 - **Paths stay ASCII.** Filenames, links, the `## Index` heading in briefs, and translation keys are English or romanized.
 - **Each named thing gets one romanized spelling** (for example 하린 → `harin`) when it is created, recorded in its writer doc. Keys, filenames and code use that spelling.
-- **English waits.** English text is drafted by agent sessions and reviewed by the writer once the Korean text has settled, not alongside it.
 
 ## Considered Options
 

@@ -12,10 +12,10 @@ config_version=5
 
 config/name="shared.title"
 run/main_scene="res://shared/boot/Boot.tscn"
-config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
-config/icon="res://icon.svg"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Noera"
+config/features=PackedStringArray("4.7", "C#", "GL Compatibility")
+config/icon="res://icon.svg"
 
 [display]
 
